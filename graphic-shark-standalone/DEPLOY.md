@@ -3,6 +3,8 @@
 - **Publishing:** Cloudflare Workers Builds watches `main` and publishes each
   push. The result appears on the commit in GitHub as
   "Workers Builds: graphic-shark-studios".
+- **Previews:** any other branch gets a private preview link on its pull
+  request. Forms on a preview don't save anything.
 - **Settings:** `wrangler.jsonc` in this folder. Keep the app in
   `graphic-shark-standalone/`, because the build runs from here.
 - **Lockfile:** commit `package-lock.json` with any dependency change.

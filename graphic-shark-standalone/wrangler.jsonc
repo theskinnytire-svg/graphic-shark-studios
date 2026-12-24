@@ -32,5 +32,11 @@
       "database_name": "graphic-shark-leads",
       "database_id": "5cb1fc83-23ee-4c19-815e-bbdb1996dc16"
     }
-  ]
+  ],
+
+  // Private previews of a branch. They have no database or email, so a test
+  // form on a preview can't reach real leads; it shows the "call us" message.
+  "previews": {
+    "vars": { "HF_ENV": "preview", "APP_SLUG": "graphic-shark-studios" }
+  }
 }
