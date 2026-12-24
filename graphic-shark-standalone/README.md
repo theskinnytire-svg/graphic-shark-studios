@@ -1,28 +1,48 @@
 # Graphic Shark Studios
 
-The studio site: an animated, scroll-driven homepage, a filterable work archive,
-and quote and demo request forms that store leads in a Cloudflare database.
+The studio's website: https://graphicsharkstudios.com
 
-**Start with [DEPLOY.md](./DEPLOY.md)** for the full GitHub + Cloudflare setup.
+React 19 and TanStack Start, server rendered on one Cloudflare Worker. Plain
+CSS, self-hosted fonts, and a Cloudflare D1 database for form submissions.
 
-- Live URL (once deployed): https://graphicsharkstudios.com
-- Stack: React 19, TanStack Start (server rendered), Tailwind v4, one Cloudflare
-  Worker, Cloudflare D1 for leads
-- Local preview: `npm install` then `npm run dev`
-- Build: `npm run build`, deploy: `npx wrangler deploy`
+## Making a change
 
-## Editing the site
+1. Edit the file from the table below.
+2. Run `npm run build`. It type checks and builds, and stops on a mistake.
+3. Push to `main`. Cloudflare builds and publishes the site by itself.
 
-| You want to change | Edit this |
+To undo a change, revert its commit and push again.
+
+| To change | Edit |
 |---|---|
-| Any wording, services, projects, phone, email | `src/lib/site-content.ts` |
-| Homepage sections | `src/routes/index.tsx` |
-| Work archive and filters | `src/routes/work.tsx` |
-| Quote and demo pages | `src/routes/quote.tsx`, `src/routes/demo.tsx` |
-| Nav, footer, buttons, the form | `src/components/site/` |
-| The whole look | `src/site.css` |
-| Hero film and its chapter copy | `src/scroll-scrub-scenes.ts`, `public/assets/world/` |
+| Phone, menu, footer, scrolling strip | `src/content/site.ts` |
+| Portfolio projects and case studies | `src/content/work.ts` |
+| Prices, add-ons, budget packages | `src/content/pricing.ts` |
+| Services and backend systems | `src/content/services.ts` |
+| Process steps | `src/content/process.ts` |
+| 100% program | `src/content/program.ts` |
+| Team | `src/content/studio.ts` |
+| FAQ | `src/content/faq.ts` |
+| Headlines and page layout | `src/routes/` (one file per page) |
+| Header, footer, cards, forms | `src/components/` |
+| Colors and type sizes | `src/styles/base.css` |
+| Image shown when a link is shared | `public/assets/brand/share.jpg` |
 
-Do not rewrite `src/components/scroll-scrub/`. That is the film engine. Fill in
-scene data, never the engine.
-Deployment configuration updated — October 8, 2026.
+### Add a portfolio project
+
+1. Add an entry to `src/content/work.ts`.
+2. Put screenshots in `public/assets/work/` as `<slug>-desktop.webp` and
+   `<slug>-phone.webp`, then set `shots: true`. Without them the project shows
+   a title card.
+3. Optional: `<slug>-before.webp` with `beforeShot` turns on the before and
+   after slider.
+
+### Turn on email addresses
+
+Set `showEmail: true` in `src/content/site.ts` once the inboxes work.
+
+## Running it locally
+
+`npm install`, then `npm run dev`.
+
+See [DEPLOY.md](./DEPLOY.md) for hosting and reading form submissions.

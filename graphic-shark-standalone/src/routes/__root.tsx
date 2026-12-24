@@ -1,157 +1,63 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
+  createRootRoute,
   HeadContent,
+  Outlet,
   Scripts,
+  useLocation,
+  useRouter,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import appCss from "../styles.css?url";
-// Page metadata (browser <title>/favicon + social og: tags). Read at build time.
-import appMetaJson from "../app-meta.json";
-import { themeColor } from "../lib/site-content";
+import { Footer, Header, TabBar } from "@/components/chrome";
+import { Btn, useReveal } from "@/components/ui";
+import { site } from "@/content/site";
+import { jsonLd } from "@/lib/seo";
+import css from "../styles/index.css?url";
 
-const DEFAULT_TITLE = "Graphic Shark Studios";
-const DEFAULT_DESCRIPTION =
-  "Websites, storefronts, print and digital media built in Bass Lake, California.";
+const ogImage = `${site.url}/assets/brand/share.jpg`;
 
-type AppMeta = {
-  og_title?: string | null;
-  og_description?: string | null;
-  og_image_url?: string | null;
-  favicon_url?: string | null;
-  og_video_url?: string | null;
-};
-
-const appMeta = appMetaJson as AppMeta;
-
-// Build the document head (title / description / og: / twitter: / favicon).
-// og_title and og_description double as the browser <title> and meta
-// description; og_image_url also drives the twitter card image.
-function buildHead(meta: AppMeta) {
-  const title = meta.og_title ?? DEFAULT_TITLE;
-  const description = meta.og_description ?? DEFAULT_DESCRIPTION;
-  const ogImage = meta.og_image_url ?? null;
-  const favicon = meta.favicon_url ?? null;
-  const ogVideo = meta.og_video_url ?? null;
-
-  return {
+export const Route = createRootRoute({
+  head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title },
-      { name: "description", content: description },
-      { name: "author", content: "Graphic Shark Studios" },
-      { name: "theme-color", content: themeColor },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { title: site.title },
+      { name: "description", content: site.description },
+      { name: "theme-color", content: site.themeColor },
+      { property: "og:site_name", content: site.name },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: ogImage ? "summary_large_image" : "summary" },
-      ...(ogImage
-        ? [
-            { property: "og:image", content: ogImage },
-            { name: "twitter:image", content: ogImage },
-          ]
-        : []),
-      ...(ogVideo ? [{ property: "og:video", content: ogVideo }] : []),
+      { property: "og:image", content: ogImage },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: ogImage },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
-      // Site type: Cabinet Grotesk display, Inter Tight body, JetBrains Mono
-      // labels. Loaded from the foundries' own CDNs.
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous" as const,
-      },
-      { rel: "preconnect", href: "https://api.fontshare.com" },
-      {
-        rel: "stylesheet",
-        href: "https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap",
-      },
-      ...(favicon ? [{ rel: "icon", href: favicon }] : []),
+      { rel: "stylesheet", href: css },
+      { rel: "icon", href: "/assets/brand/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/assets/brand/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
-  };
-}
-
-function NotFoundComponent() {
-  return (
-    <div className="state-page">
-      <p className="eyebrow">404</p>
-      <h1 className="state-page__title">Nothing at this address</h1>
-      <p className="state-page__text">
-        The page you were looking for has moved or never existed. The work we
-        have done is the best place to start again.
-      </p>
-      <div className="state-page__actions">
-        <Link className="cta-slab" to="/">
-          <span className="cta-slab__label">Back to the home page</span>
-          <span aria-hidden="true" className="cta-slab__label cta-slab__label--ghost">
-            Back to the home page
-          </span>
-        </Link>
-        <Link className="cta-underline" to="/work">
-          See the work
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function ErrorComponent({ reset }: { error: unknown; reset: () => void }) {
-  const router = useRouter();
-
-  return (
-    <div className="state-page">
-      <p className="eyebrow">Something broke</p>
-      <h1 className="state-page__title">This page did not load</h1>
-      <p className="state-page__text">
-        That is on us, not on you. Try again, or call the studio and we will
-        sort it out.
-      </p>
-      <div className="state-page__actions">
-        <button
-          className="cta-slab"
-          onClick={() => {
-            void router.invalidate();
-            reset();
-          }}
-          type="button"
-        >
-          <span className="cta-slab__label">Try again</span>
-          <span aria-hidden="true" className="cta-slab__label cta-slab__label--ghost">
-            Try again
-          </span>
-        </button>
-        <a className="cta-underline" href="/">
-          Back to the home page
-        </a>
-      </div>
-    </div>
-  );
-}
-
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => buildHead(appMeta),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+    scripts: [
+      jsonLd({
+        "@type": "ProfessionalService",
+        name: site.name,
+        url: site.url,
+        description: site.description,
+        telephone: "+1-559-352-3878",
+        image: ogImage,
+        priceRange: "From $299/mo",
+        areaServed: "Worldwide",
+      }),
+    ],
+  }),
+  shellComponent: Shell,
+  component: Root,
+  notFoundComponent: NotFound,
+  errorComponent: ErrorPage,
 });
 
-function RootShell({ children }: { children: ReactNode }) {
+function Shell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" style={{ colorScheme: "dark" }}>
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
@@ -163,13 +69,80 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
+function Root() {
+  const { pathname } = useLocation();
+  useReveal(pathname);
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. */}
-      <Outlet />
-    </QueryClientProvider>
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Outlet />
+      </main>
+      <Footer />
+      <TabBar />
+    </>
+  );
+}
+
+function NotFound() {
+  return (
+    <section className="lost">
+      <div className="glow" />
+      <div className="wrap lost__in">
+        <div>
+          <p className="eyebrow">404</p>
+          <h1>
+            Nothing at this <em>address.</em>
+          </h1>
+          <p>
+            The page moved, or it never existed. Either way, the shark’s still here. Try the work,
+            the services, or start a project.
+          </p>
+          <div className="row">
+            <Btn to="/">Back to home</Btn>
+            <Btn to="/work" tone="ghost">
+              See the work
+            </Btn>
+          </div>
+        </div>
+        <img alt="" height="514" src="/assets/brand/emblem.webp" width="459" />
+      </div>
+    </section>
+  );
+}
+
+function ErrorPage({ reset }: { error: unknown; reset: () => void }) {
+  const router = useRouter();
+  return (
+    <section className="lost">
+      <div className="glow" />
+      <div className="wrap lost__in">
+        <div>
+          <p className="eyebrow">Something broke</p>
+          <h1>
+            That’s on <em>us.</em>
+          </h1>
+          <p>This page didn’t load. Try again, or call {site.phone} and we’ll sort it out.</p>
+          <div className="row">
+            <button
+              className="btn btn--pink"
+              onClick={() => {
+                void router.invalidate();
+                reset();
+              }}
+              type="button"
+            >
+              Try again
+            </button>
+            <Btn to="/" tone="ghost">
+              Back to home
+            </Btn>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

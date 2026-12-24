@@ -1,6 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const pages = ["/", "/work", "/quote", "/demo"];
+import { nav } from "@/content/site";
+import { caseStudies } from "@/content/work";
+
+const pages = [
+  "/",
+  ...nav.map((item) => item.to),
+  ...caseStudies.map((project) => `/work/${project.slug}`),
+  "/start",
+  "/contact",
+  "/faq",
+];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
