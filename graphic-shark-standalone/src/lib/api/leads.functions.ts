@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { bindings } from "../bindings.server";
+import { sendLeadAlert } from "../lead-alert.server";
 
 const text = (max: number) => z.string().trim().max(max).optional().default("");
 
@@ -85,6 +86,7 @@ export const submitLead = createServerFn({ method: "POST" })
         await DB.prepare(createTable).run();
         await insert();
       }
+      await sendLeadAlert(data);
       return { ok: true };
     } catch (error) {
       console.error("Lead not saved:", error);

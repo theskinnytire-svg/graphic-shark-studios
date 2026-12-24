@@ -9,7 +9,8 @@ export function applySecurityHeaders(response: Response): Response {
   headers.set(
     "Content-Security-Policy",
     "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline'; " +
+      // Cloudflare adds its own Web Analytics script to every page.
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; " +
       "style-src 'self' 'unsafe-inline'; " +
       "font-src 'self'; " +
       "img-src 'self' data: https:; media-src 'self' blob: https:; " +
