@@ -4,7 +4,8 @@
  * links straight to the live site.
  *
  * Screenshots live in public/assets/work as <slug>-desktop.webp and
- * <slug>-phone.webp. Set `shots: true` once both files exist.
+ * <slug>-phone.webp. Set `shots: true` once they exist. Only projects with a
+ * case study need the phone one.
  */
 export const industries = [
   { id: "e-commerce", label: "E-commerce" },
@@ -340,6 +341,7 @@ export const projects: Project[] = [
     name: "OP Mustang",
     domain: "opmustang.com",
     url: "https://www.opmustang.com/",
+    shots: true,
     industry: "automotive",
     line: "Automotive · Parts storefront",
     tint: "yellow",
@@ -376,8 +378,8 @@ export const projects: Project[] = [
     tint: "pink",
   },
   {
-    slug: "terra-supply-network",
-    name: "Terra Supply Network",
+    slug: "terra-source-network",
+    name: "Terra Source Network",
     domain: "tsn.cws.dev",
     url: "https://tsn.cws.dev/",
     shots: true,
@@ -387,6 +389,16 @@ export const projects: Project[] = [
       "A B2B data distribution platform where dealers download website-ready load sheets from the top brands in the pond and landscaping industry.",
     tint: "blue",
     inDevelopment: true,
+  },
+  {
+    slug: "terra-mesa-supply",
+    name: "Terra Mesa Supply",
+    domain: "terramesasupply.com",
+    url: "https://www.terramesasupply.com/",
+    shots: true,
+    industry: "e-commerce",
+    line: "Pond & landscape · Supply storefront",
+    tint: "purple",
   },
   {
     slug: "golden-hour-turnovers",

@@ -19,7 +19,7 @@ export const site = {
    */
   showEmail: false,
   /** Marks for the "live sites" stats. Update when a new site launches. */
-  liveSites: 12,
+  liveSites: 13,
 };
 
 export type NavItem = { label: string; to: string; note: string };
