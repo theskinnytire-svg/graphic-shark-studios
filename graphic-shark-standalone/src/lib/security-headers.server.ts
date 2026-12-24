@@ -10,11 +10,11 @@ export function applySecurityHeaders(response: Response): Response {
     "Content-Security-Policy",
     "default-src 'self'; " +
       "script-src 'self' 'unsafe-inline'; " +
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; " +
-      "font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com; " +
+      "style-src 'self' 'unsafe-inline'; " +
+      "font-src 'self'; " +
       "img-src 'self' data: https:; media-src 'self' blob: https:; " +
       "connect-src 'self' https:; " +
-      "frame-src 'self'; " +
+      "frame-src 'self' https://www.youtube-nocookie.com; " +
       "base-uri 'self'; form-action 'self'",
   );
   headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");

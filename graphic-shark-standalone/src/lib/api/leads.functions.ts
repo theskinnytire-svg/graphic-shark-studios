@@ -3,71 +3,91 @@ import { z } from "zod";
 
 import { bindings } from "../bindings.server";
 
-const emailish = z
-  .string()
-  .min(3)
-  .max(220)
-  .refine((value) => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(value), {
-    message: "Enter a valid email address",
-  });
+const text = (max: number) => z.string().trim().max(max).optional().default("");
 
 const leadSchema = z.object({
-  budget: z.string().max(80).optional().default(""),
-  business: z.string().max(180).optional().default(""),
-  demoGoal: z.string().max(120).optional().default(""),
-  email: emailish,
-  kind: z.enum(["quote", "demo"]),
-  message: z.string().max(4000).optional().default(""),
-  name: z.string().min(2).max(140),
-  phone: z.string().max(60).optional().default(""),
-  services: z.array(z.string().max(80)).max(12).optional().default([]),
-  sourcePath: z.string().max(220).optional().default(""),
-  timeline: z.string().max(80).optional().default(""),
-  trap: z.string().max(220).optional().default(""),
+  kind: z.enum(["consultation", "contact"]),
+  name: z.string().trim().min(2).max(140),
+  email: z.string().trim().max(220).regex(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i),
+  business: text(180),
+  phone: text(60),
+  services: z.array(z.string().max(80)).max(20).optional().default([]),
+  budget: text(80),
+  timeline: text(80),
+  goal: text(400),
+  message: text(6000),
+  sourcePath: text(500),
+  /** Hidden field. People leave it empty, bots fill it in. */
+  trap: text(220),
 });
 
-export type LeadInput = z.infer<typeof leadSchema>;
+export type LeadInput = z.input<typeof leadSchema>;
+
+/** Same table as migrations/0001_submissions.sql. */
+const createTable = `CREATE TABLE IF NOT EXISTS submissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL,
+  name TEXT NOT NULL,
+  business TEXT,
+  email TEXT NOT NULL,
+  phone TEXT,
+  services TEXT,
+  budget TEXT,
+  timeline TEXT,
+  demo_goal TEXT,
+  message TEXT,
+  source_path TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+)`;
 
 /**
- * Stores a quote or demo request in the site's own database.
- * Returns ok:false only when storage is genuinely unavailable, so the page can
- * tell the visitor to call instead of silently swallowing the lead.
+ * Stores a consultation or contact request in the site's own database.
+ * Returns ok:false when it could not be saved, so the page can tell the
+ * visitor to call instead of silently losing the lead.
  */
 export const submitLead = createServerFn({ method: "POST" })
   .validator(leadSchema)
   .handler(async ({ data }) => {
-    if (data.trap.trim().length > 0) {
-      // Bot filled the hidden field. Report success and store nothing.
-      return { ok: true as const };
-    }
+    if (data.trap) return { ok: true };
 
     const { DB } = bindings();
     if (!DB) {
-      return { ok: false as const };
+      console.error("Lead not saved: the DB binding is missing");
+      return { ok: false };
     }
 
-    try {
-      await DB.prepare(
+    const insert = () =>
+      DB.prepare(
         `INSERT INTO submissions
           (kind, name, business, email, phone, services, budget, timeline, demo_goal, message, source_path)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
         .bind(
           data.kind,
-          data.name.trim(),
-          data.business.trim(),
-          data.email.trim(),
-          data.phone.trim(),
+          data.name,
+          data.business,
+          data.email,
+          data.phone,
           data.services.join(", "),
-          data.budget.trim(),
-          data.timeline.trim(),
-          data.demoGoal.trim(),
-          data.message.trim(),
-          data.sourcePath.trim()
+          data.budget,
+          data.timeline,
+          data.goal,
+          data.message,
+          data.sourcePath
         )
         .run();
-      return { ok: true as const };
-    } catch {
-      return { ok: false as const };
+
+    try {
+      try {
+        await insert();
+      } catch (error) {
+        if (!String(error).includes("no such table")) throw error;
+        await DB.prepare(createTable).run();
+        await insert();
+      }
+      return { ok: true };
+    } catch (error) {
+      console.error("Lead not saved:", error);
+      return { ok: false };
     }
   });

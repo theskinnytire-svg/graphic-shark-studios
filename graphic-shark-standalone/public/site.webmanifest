@@ -1,11 +1,11 @@
 {
   "name": "Graphic Shark Studios",
   "short_name": "Graphic Shark",
-  "description": "Websites, storefronts, print and digital media built in Bass Lake, California.",
+  "description": "Custom websites, backend systems and business tools.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0a0f",
-  "theme_color": "#0b0a0f",
+  "background_color": "#120c1f",
+  "theme_color": "#120c1f",
   "icons": [
     {
       "src": "/assets/brand/icon-192.png",
