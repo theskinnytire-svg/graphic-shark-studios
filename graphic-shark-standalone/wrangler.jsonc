@@ -19,15 +19,24 @@
 
   "vars": { "HF_ENV": "production", "APP_SLUG": "graphic-shark-studios" },
 
-  // Quote and demo submissions are stored here.
-  // 1. run:  bunx wrangler d1 create graphic-shark-leads
-  // 2. paste the database_id it prints in place of the placeholder below
-  // 3. run:  bun run db:apply
+  // Emails a new lead to the address in the LEAD_ALERT_TO secret. The free
+  // plan only delivers to addresses verified in Cloudflare Email Routing.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["leads@mail.graphicsharkstudios.com"] }
+  ],
+
+  // Project and contact form submissions are stored here.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "graphic-shark-leads",
       "database_id": "5cb1fc83-23ee-4c19-815e-bbdb1996dc16"
     }
-  ]
+  ],
+
+  // Private previews of a branch. They have no database or email, so a test
+  // form on a preview can't reach real leads; it shows the "call us" message.
+  "previews": {
+    "vars": { "HF_ENV": "preview", "APP_SLUG": "graphic-shark-studios" }
+  }
 }

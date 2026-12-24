@@ -12,6 +12,7 @@ import type {
   DurableObjectNamespace,
   KVNamespace,
   R2Bucket,
+  SendEmail,
 } from "@cloudflare/workers-types";
 
 type AppEnv = {
@@ -22,6 +23,10 @@ type AppEnv = {
   // the manifest. Reach an instance with env.CONTAINER.getByName(id), then
   // .fetch(). See skills/containers.md.
   CONTAINER?: DurableObjectNamespace;
+  /** Sends new-lead alerts. */
+  EMAIL?: SendEmail;
+  /** Secret, set in the Cloudflare dashboard: who gets new-lead alerts. */
+  LEAD_ALERT_TO?: string;
   HF_ENV?: string;
   APP_SLUG?: string;
 };
