@@ -13,11 +13,10 @@ export const site = {
   phoneHref: "tel:+15593523878",
   smsHref: "sms:+15593523878",
   email: "tyler@graphicsharkstudios.com",
-  /**
-   * The @graphicsharkstudios.com inboxes are not receiving mail yet. While this
-   * is false, no page shows an email address. Set it to true once they work.
-   */
-  showEmail: false,
+  /** Second contact, for current clients who need a change or a fix. */
+  supportEmail: "support@graphicsharkstudios.com",
+  /** Set to false to hide every email address on the site. */
+  showEmail: true,
   /** Marks for the "live sites" stats. Update when a new site launches. */
   liveSites: 13,
 };
