@@ -37,9 +37,14 @@ To undo a change, revert its commit and push again.
 3. Optional: `<slug>-before.webp` with `beforeShot` turns on the before and
    after slider.
 
-### Turn on email addresses
+### Change the contact emails
 
-Set `showEmail: true` in `src/content/site.ts` once the inboxes work.
+`email` (main) and `supportEmail` (current clients) are in `src/content/site.ts`.
+Team card emails are in `src/content/studio.ts`. Set `showEmail: false` to hide
+them all. Only list addresses that have a working inbox.
+
+`public/assets/email/` holds the images used by the team's email signatures.
+Don't rename or delete them, or sent emails lose their pictures.
 
 ## Running it locally
 

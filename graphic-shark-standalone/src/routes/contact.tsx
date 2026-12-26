@@ -48,6 +48,13 @@ function Contact() {
               <p className="eyebrow">Direct</p>
               <h2>{site.phone}</h2>
               <p>Call or text. A person answers, not a ticket system.</p>
+              {site.showEmail && (
+                <p>
+                  <a className="inline" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>
+                </p>
+              )}
               <div className="row">
                 <Btn size="sm" to={site.phoneHref}>
                   Call
@@ -62,6 +69,18 @@ function Contact() {
                 )}
               </div>
             </div>
+            {site.showEmail && (
+              <div className="sidecard">
+                <p className="eyebrow">Already a client?</p>
+                <p>
+                  Need a change or a fix? Email{" "}
+                  <a className="inline" href={`mailto:${site.supportEmail}`}>
+                    {site.supportEmail}
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
             <div className="sidecard">
               <p className="eyebrow">Studio</p>
               <p>{site.location}. Visits by appointment. We’d rather come to you.</p>

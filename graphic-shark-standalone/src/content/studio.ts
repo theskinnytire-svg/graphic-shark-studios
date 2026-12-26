@@ -35,7 +35,7 @@ export const team: Member[] = [
     text: "Kristin is your main point of contact for every change, fix or improvement after launch. Text her, and it gets on the board.",
     skill: "Support",
     phone: "559-676-1016",
-    email: "kristin@graphicsharkstudios.com",
+    email: "support@graphicsharkstudios.com",
   },
   {
     id: "matt",
@@ -43,7 +43,6 @@ export const team: Member[] = [
     title: "Lead Engineer · Code & Digital Engineering",
     text: "Matt lives in the Matrix and makes all the code work. Integrations, backend systems, the stuff that has to just run: that’s his.",
     skill: "Code",
-    email: "matt@graphicsharkstudios.com",
   },
   {
     id: "amanda",
@@ -52,7 +51,6 @@ export const team: Member[] = [
     text: "Amanda turns messy product and company data into clean, ready-to-load imports. If you have data, she’ll make it better.",
     skill: "Data",
     phone: "719-432-9415",
-    email: "amanda@graphicsharkstudios.com",
   },
   {
     id: "social-team",
