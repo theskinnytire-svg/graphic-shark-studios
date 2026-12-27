@@ -35,6 +35,11 @@ function Privacy() {
             The site and its form database run on Cloudflare. Some project pages embed a YouTube
             video, and YouTube may collect data when you play it.
           </p>
+          <h2>Payments</h2>
+          <p>
+            Payments run on Stripe’s own secure pages. Your card or bank details go to Stripe and
+            never reach this site. We keep a record of who paid, how much and when.
+          </p>
           <h2>Seeing or deleting your information</h2>
           <p>
             Call or text <a href={site.phoneHref}>{site.phone}</a> and we’ll show you what we have or

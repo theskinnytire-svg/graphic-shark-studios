@@ -9,6 +9,8 @@
     "typecheck": "tsr generate && tsc --noEmit",
     "db:apply": "wrangler d1 execute graphic-shark-leads --remote --file=./migrations/0001_submissions.sql",
     "db:leads": "wrangler d1 execute graphic-shark-leads --remote --command \"SELECT id, kind, name, business, email, phone, services, budget, message, created_at FROM submissions ORDER BY created_at DESC LIMIT 25\"",
+    "db:payments": "wrangler d1 execute graphic-shark-leads --remote --command \"SELECT created_at, title, name, email, amount, detail, stripe_id FROM payments ORDER BY created_at DESC LIMIT 25\"",
+    "stripe:setup": "node scripts/stripe-setup.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
@@ -19,6 +21,7 @@
     "@tanstack/react-start": "^1.168.27",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "stripe": "^23.4.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {

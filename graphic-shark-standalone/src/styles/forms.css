@@ -187,6 +187,27 @@
 .summary dt {
   color: var(--muted);
 }
+.paylist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 0;
+  color: var(--soft);
+}
+.paylist li span:last-child {
+  white-space: nowrap;
+}
+.paylist .paylist__total {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+.paylist__total b {
+  font: 700 40px/1 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--yellow);
+}
 .sidecard {
   border: 1px solid var(--line);
   background: #0e0918;

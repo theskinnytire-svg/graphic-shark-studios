@@ -43,14 +43,19 @@ export function leadAlertEmail(lead: LeadAlert) {
  * this runs, so a failure is logged and never reaches the visitor.
  */
 export async function sendLeadAlert(lead: LeadAlert) {
+  await emailStudio({ replyTo: lead.email, ...leadAlertEmail(lead) });
+}
+
+/** Emails the studio. Never throws, because the record is already saved. */
+export async function emailStudio(message: { subject: string; text: string; replyTo?: string }) {
   const { EMAIL, LEAD_ALERT_TO } = bindings();
   if (!EMAIL || !LEAD_ALERT_TO) {
-    console.warn("Lead alert not sent: email is not set up");
+    console.warn("Alert not sent: email is not set up");
     return;
   }
   try {
-    await EMAIL.send({ from: FROM, to: LEAD_ALERT_TO, replyTo: lead.email, ...leadAlertEmail(lead) });
+    await EMAIL.send({ from: FROM, to: LEAD_ALERT_TO, ...message });
   } catch (error) {
-    console.error("Lead alert not sent:", error);
+    console.error("Alert not sent:", error);
   }
 }

@@ -137,6 +137,14 @@ export function totals(pkg: Package) {
   return { monthly, once, annual: monthly * 12 };
 }
 
+/**
+ * Full Custom and by-quote items have no fixed price, so they can't be paid
+ * for online. Bill those from the Stripe dashboard.
+ */
+export function canPayOnline(pkg: Package): boolean {
+  return pkg.plan === "program" && !oneTime.some((i) => i.price === null && pkg.items[i.id]);
+}
+
 /** Packages travel in the URL as "program.admin.seo.feeds-2", so links can be shared. */
 export function encodePackage(pkg: Package): string {
   const parts: string[] = [pkg.plan];

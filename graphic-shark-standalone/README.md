@@ -18,6 +18,7 @@ To undo a change, revert its commit and push again.
 | Phone, menu, footer, scrolling strip | `src/content/site.ts` |
 | Portfolio projects and case studies | `src/content/work.ts` |
 | Prices, add-ons, budget packages | `src/content/pricing.ts` |
+| Payment limits and plan terms | `src/content/payments.ts` |
 | Services and backend systems | `src/content/services.ts` |
 | Process steps | `src/content/process.ts` |
 | 100% program | `src/content/program.ts` |
@@ -50,4 +51,5 @@ Don't rename or delete them, or sent emails lose their pictures.
 
 `npm install`, then `npm run dev`.
 
-See [DEPLOY.md](./DEPLOY.md) for hosting and reading form submissions.
+See [DEPLOY.md](./DEPLOY.md) for hosting and reading form submissions, and
+[PAYMENTS.md](./PAYMENTS.md) for taking payments and billing clients.
