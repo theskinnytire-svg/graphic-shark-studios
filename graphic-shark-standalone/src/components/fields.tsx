@@ -11,6 +11,7 @@ export function Field({
   placeholder,
   autoComplete,
   multiline,
+  inputMode,
 }: {
   label: string;
   value: string;
@@ -20,6 +21,7 @@ export function Field({
   placeholder?: string;
   autoComplete?: string;
   multiline?: boolean;
+  inputMode?: "decimal";
 }) {
   const id = useId();
   const shared = {
@@ -38,6 +40,7 @@ export function Field({
         <input
           {...shared}
           autoComplete={autoComplete}
+          inputMode={inputMode}
           onChange={(e) => onChange(e.target.value)}
           type={type}
         />

@@ -74,6 +74,7 @@ export const footer: { title: string; links: FooterLink[] }[] = [
       { label: "Start a project", to: "/start" },
       { label: "Contact", to: "/contact" },
       { label: "Request a demo", to: "/contact", search: { topic: "demo" } },
+      { label: "Make a payment", to: "/pay" },
     ],
   },
 ];

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R100PercentProgramRouteImport } from './routes/100-percent-program'
 import { Route as BackendRouteImport } from './routes/backend'
+import { Route as BillingRouteImport } from './routes/billing'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -24,6 +25,9 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api.stripe-webhook'
+import { Route as PayIndexRouteImport } from './routes/pay.index'
+import { Route as PayThanksRouteImport } from './routes/pay.thanks'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
@@ -40,6 +44,11 @@ const R100PercentProgramRoute = R100PercentProgramRouteImport.update({
 const BackendRoute = BackendRouteImport.update({
   id: '/backend',
   path: '/backend',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingRoute = BillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -102,6 +111,21 @@ const StudioRoute = StudioRouteImport.update({
   path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe-webhook',
+  path: '/api/stripe-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayIndexRoute = PayIndexRouteImport.update({
+  id: '/pay/',
+  path: '/pay/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayThanksRoute = PayThanksRouteImport.update({
+  id: '/pay/thanks',
+  path: '/pay/thanks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -117,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/100-percent-program': typeof R100PercentProgramRoute
   '/backend': typeof BackendRoute
+  '/billing': typeof BillingRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
   '/faq': typeof FaqRoute
@@ -129,13 +154,17 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/studio': typeof StudioRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
+  '/pay/thanks': typeof PayThanksRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/pay/': typeof PayIndexRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/100-percent-program': typeof R100PercentProgramRoute
   '/backend': typeof BackendRoute
+  '/billing': typeof BillingRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
   '/faq': typeof FaqRoute
@@ -148,7 +177,10 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/studio': typeof StudioRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
+  '/pay/thanks': typeof PayThanksRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/pay': typeof PayIndexRoute
   '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
@@ -156,6 +188,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/100-percent-program': typeof R100PercentProgramRoute
   '/backend': typeof BackendRoute
+  '/billing': typeof BillingRoute
   '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
   '/faq': typeof FaqRoute
@@ -168,7 +201,10 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/studio': typeof StudioRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
+  '/pay/thanks': typeof PayThanksRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/pay/': typeof PayIndexRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
@@ -177,6 +213,7 @@ export interface FileRouteTypes {
     | '/'
     | '/100-percent-program'
     | '/backend'
+    | '/billing'
     | '/contact'
     | '/demo'
     | '/faq'
@@ -189,13 +226,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/studio'
+    | '/api/stripe-webhook'
+    | '/pay/thanks'
     | '/work/$slug'
+    | '/pay/'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/100-percent-program'
     | '/backend'
+    | '/billing'
     | '/contact'
     | '/demo'
     | '/faq'
@@ -208,13 +249,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/studio'
+    | '/api/stripe-webhook'
+    | '/pay/thanks'
     | '/work/$slug'
+    | '/pay'
     | '/work'
   id:
     | '__root__'
     | '/'
     | '/100-percent-program'
     | '/backend'
+    | '/billing'
     | '/contact'
     | '/demo'
     | '/faq'
@@ -227,7 +272,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/studio'
+    | '/api/stripe-webhook'
+    | '/pay/thanks'
     | '/work/$slug'
+    | '/pay/'
     | '/work/'
   fileRoutesById: FileRoutesById
 }
@@ -235,6 +283,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R100PercentProgramRoute: typeof R100PercentProgramRoute
   BackendRoute: typeof BackendRoute
+  BillingRoute: typeof BillingRoute
   ContactRoute: typeof ContactRoute
   DemoRoute: typeof DemoRoute
   FaqRoute: typeof FaqRoute
@@ -247,7 +296,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StartRoute: typeof StartRoute
   StudioRoute: typeof StudioRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
+  PayThanksRoute: typeof PayThanksRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  PayIndexRoute: typeof PayIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
@@ -272,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/backend'
       fullPath: '/backend'
       preLoaderRoute: typeof BackendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing': {
+      id: '/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof BillingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -358,6 +417,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/stripe-webhook': {
+      id: '/api/stripe-webhook'
+      path: '/api/stripe-webhook'
+      fullPath: '/api/stripe-webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay/': {
+      id: '/pay/'
+      path: '/pay'
+      fullPath: '/pay/'
+      preLoaderRoute: typeof PayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay/thanks': {
+      id: '/pay/thanks'
+      path: '/pay/thanks'
+      fullPath: '/pay/thanks'
+      preLoaderRoute: typeof PayThanksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/': {
       id: '/work/'
       path: '/work'
@@ -379,6 +459,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R100PercentProgramRoute: R100PercentProgramRoute,
   BackendRoute: BackendRoute,
+  BillingRoute: BillingRoute,
   ContactRoute: ContactRoute,
   DemoRoute: DemoRoute,
   FaqRoute: FaqRoute,
@@ -391,7 +472,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StartRoute: StartRoute,
   StudioRoute: StudioRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
+  PayThanksRoute: PayThanksRoute,
   WorkSlugRoute: WorkSlugRoute,
+  PayIndexRoute: PayIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -27,6 +27,12 @@ type AppEnv = {
   EMAIL?: SendEmail;
   /** Secret, set in the Cloudflare dashboard: who gets new-lead alerts. */
   LEAD_ALERT_TO?: string;
+  /** Secret: Stripe API key. Payments are off until it is set. */
+  STRIPE_SECRET_KEY?: string;
+  /** Secret: proves a payment notification really came from Stripe. */
+  STRIPE_WEBHOOK_SECRET?: string;
+  /** "on" once Stripe Tax has a business address and registrations. */
+  STRIPE_TAX?: string;
   HF_ENV?: string;
   APP_SLUG?: string;
 };
