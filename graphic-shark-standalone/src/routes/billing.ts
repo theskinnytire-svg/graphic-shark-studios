@@ -8,7 +8,11 @@ async function portalUrl(): Promise<string | null> {
   if (!stripe) return null;
   try {
     const { data } = await stripe.billingPortal.configurations.list({ active: true, limit: 100 });
-    return data.find((c) => c.metadata?.source === PORTAL_TAG)?.login_page.url ?? null;
+    const portal =
+      data.find((c) => c.metadata?.source === PORTAL_TAG) ??
+      // Settings saved by hand in the Stripe dashboard.
+      data.find((c) => c.is_default && c.login_page.enabled);
+    return portal?.login_page.url ?? null;
   } catch (error) {
     console.error("Billing portal not found:", error);
     return null;
